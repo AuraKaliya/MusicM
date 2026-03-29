@@ -252,9 +252,6 @@ class PlayerPreviewWidget(QWidget):
         painter.setBrush(Qt.NoBrush)
         painter.drawEllipse(rim_rect)
         painter.drawPixmap(QPointF(0, 0), disc)
-
-        painter.setPen(QPen(QColor(255, 255, 255, 90), 1.4))
-        painter.drawEllipse(QRectF(size * 0.44, size * 0.44, size * 0.12, size * 0.12))
         painter.restore()
 
     def _disc_pixmap(self, size: int) -> QPixmap:
@@ -329,15 +326,6 @@ class PlayerPreviewWidget(QWidget):
         painter.fillRect(QRectF(0, 0, size, size), shade)
         painter.setClipping(False)
 
-        center_rect = QRectF(size * 0.463, size * 0.463, size * 0.074, size * 0.074)
-        center_grad = QRadialGradient(center_rect.center(), center_rect.width() * 0.52)
-        center_grad.setColorAt(0.0, QColor("#d7d6d2"))
-        center_grad.setColorAt(0.5, QColor("#7e7d78"))
-        center_grad.setColorAt(1.0, QColor("#1c1d20"))
-        painter.setBrush(center_grad)
-        painter.setPen(QPen(QColor(255, 255, 255, 55), 1.2))
-        painter.drawEllipse(center_rect)
-
         painter.end()
         return target
 
@@ -378,6 +366,8 @@ class PlayerPreviewWidget(QWidget):
         lyric_painter.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing)
 
         panel_rect = QRectF(42, 30, image_width - 84, image_height - 60)
+        panel_path = QPainterPath()
+        panel_path.addRoundedRect(panel_rect, 36, 36)
         shadow_rect = panel_rect.adjusted(14, 18, 14, 18)
         lyric_painter.setPen(Qt.NoPen)
         lyric_painter.setBrush(QColor(0, 0, 0, 60))
@@ -391,6 +381,8 @@ class PlayerPreviewWidget(QWidget):
         lyric_painter.setPen(QPen(QColor(255, 255, 255, 36), 2))
         lyric_painter.drawRoundedRect(panel_rect, 36, 36)
 
+        lyric_painter.save()
+        lyric_painter.setClipPath(panel_path)
         lyric_painter.setPen(QPen(QColor(255, 201, 146, 115), 3))
         lyric_painter.drawLine(
             QPointF(panel_rect.left() + 28, panel_rect.top() + 72),
@@ -459,6 +451,7 @@ class PlayerPreviewWidget(QWidget):
             QRectF(panel_rect.left(), text_rect.bottom() - fade_padding, panel_rect.width(), panel_rect.bottom() - text_rect.bottom() + fade_padding),
             bottom_fade,
         )
+        lyric_painter.restore()
         lyric_painter.end()
 
         src = QPolygonF(
