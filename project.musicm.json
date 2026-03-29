@@ -1,0 +1,22 @@
+{
+  "audio_path": "D:\\Project\\MusicM\\resource\\musics\\错位时空\\艾辰 - 错位时空.mp3",
+  "lyrics_path": "",
+  "cover_path": "D:\\Project\\MusicM\\.musicm_temp\\fufu1_cover.png",
+  "background_path": "D:\\Project\\MusicM\\resource\\background\\fufu1.png",
+  "title": "错位时空",
+  "artist": "艾辰",
+  "description": "",
+  "aspect_ratio": "16:9",
+  "theme": "Cinematic Vinyl",
+  "metadata": {
+    "duration_ms": 203976,
+    "sample_rate": 48000,
+    "channels": 2,
+    "bitrate_kbps": 337,
+    "title": "错位时空",
+    "artist": "艾辰",
+    "album": "错位时空",
+    "format_name": "mp3"
+  },
+  "lyrics": []
+}

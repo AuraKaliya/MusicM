@@ -1,0 +1,1 @@
+"""MusicM package."""
